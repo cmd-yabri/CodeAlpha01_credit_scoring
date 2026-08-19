@@ -1,0 +1,8 @@
+# Project 1 - Credit Scoring Model
+# Tested with Python 3.13 (Anaconda). No internet access required at runtime:
+# the dataset is generated locally by src/data.py.
+numpy>=1.26
+pandas>=2.0
+scikit-learn>=1.4
+matplotlib>=3.7
+joblib>=1.3

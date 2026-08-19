@@ -1,0 +1,5 @@
+model,cv_roc_auc_mean,cv_roc_auc_std,cv_pr_auc_mean,cv_pr_auc_std,best_params,fit_seconds
+RandomForest,0.8654824845233529,0.023364568544438174,0.6121939806911377,0.040022298874087474,"{""max_depth"": 10, ""max_features"": ""sqrt"", ""min_samples_leaf"": 20}",4.1
+LogisticRegression,0.8637241201918201,0.022315329917285416,0.6194477919479813,0.029352564649888602,"{""C"": 0.05}",4.9
+GradientBoosting,0.8533333386453427,0.02003742143728486,0.6119907859507673,0.02341477366272666,"{""learning_rate"": 0.1, ""max_depth"": 2, ""n_estimators"": 200, ""subsample"": 0.8}",5.5
+DecisionTree,0.8230555315845989,0.017076805749591452,0.521529397393994,0.02692285056004158,"{""max_depth"": 4, ""min_samples_leaf"": 60}",0.4

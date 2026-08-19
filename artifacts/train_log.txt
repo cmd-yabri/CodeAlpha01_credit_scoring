@@ -1,0 +1,80 @@
+﻿==============================================================================
+CREDIT SCORING MODEL  -  CodeAlpha ML Task 1
+==============================================================================
+
+[1/6] Simulating 12,000 loan applications (seed=42) ...
+      shape=(12000, 22)   default rate=11.78%   imbalance ratio=1:7.5
+      missing values: annual_income=175, employment_years=506, num_open_accounts=228, months_since_last_delinquency=6456
+      train=9,600  test=2,400  (stratified, so both keep a 11.78% default rate)
+
+[2/6] Feature engineering: 21 raw columns -> 40 (19 engineered ratios/flags added)
+
+[3/6] Tuning 4 models with 5-fold stratified CV (scoring = ROC-AUC)
+      LogisticRegression   CV ROC-AUC = 0.8710 (+/-0.0124)  PR-AUC = 0.5803  [6 combos, 4.8s]
+                           best: {"C": 0.05}
+      DecisionTree         CV ROC-AUC = 0.8479 (+/-0.0100)  PR-AUC = 0.4585  [28 combos, 6.0s]
+                           best: {"max_depth": 4, "min_samples_leaf": 150}
+      RandomForest         CV ROC-AUC = 0.8657 (+/-0.0104)  PR-AUC = 0.5548  [32 combos, 489.8s]
+                           best: {"max_depth": 8, "max_features": "sqrt", "min_samples_leaf": 15}
+      GradientBoosting     CV ROC-AUC = 0.8653 (+/-0.0107)  PR-AUC = 0.5676  [24 combos, 997.6s]
+                           best: {"learning_rate": 0.05, "max_depth": 2, "n_estimators": 200, "subsample": 0.8}
+
+[4/6] Evaluating on the held-out test set (2,400 applicants)
+
+      -- metrics at the naive 0.50 threshold --
+             model  accuracy  precision  recall     f1  roc_auc  pr_auc     ks  brier
+LogisticRegression    0.8042     0.3546  0.8057 0.4924   0.8790  0.6045 0.6141 0.1383
+  GradientBoosting    0.9050     0.7037  0.3357 0.4545   0.8745  0.5912 0.5975 0.0709
+      RandomForest    0.8337     0.3897  0.7244 0.5068   0.8678  0.5640 0.5801 0.1168
+      DecisionTree    0.7933     0.3344  0.7597 0.4644   0.8376  0.4585 0.5657 0.1512
+
+      Champion by ROC-AUC: LogisticRegression
+
+[4b] Calibrating the champion's probabilities
+                                   model  roc_auc  pr_auc  brier  log_loss
+                LogisticRegression (raw)   0.8790  0.6045 0.1383    0.4286
+LogisticRegression (calibrated/isotonic)   0.8786  0.6017 0.0696    0.2386
+      mean predicted P(default): raw=0.333  calibrated=0.118  actual=0.118
+      -> ROC-AUC barely moves (calibration is monotone); Brier/log-loss improve a lot.
+
+[5/6] Turning probabilities into a lending policy
+                policy  threshold  precision  recall     f1  tp  fn  fp
+        threshold_0.50     0.5000     0.7293  0.3428 0.4663  97 186  36
+ threshold_bestF1_0.31     0.3142     0.5874  0.5583 0.5725 158 125 111
+threshold_minCost_0.12     0.1250     0.3495  0.8127 0.4888 230  53 428
+
+      Expected loss @0.50      :      955,200
+      Expected loss @0.12 (opt):      564,600   -> saves 390,600 (40.9%)
+
+[6/6] Explaining the champion and writing artefacts
+
+      Top 10 features by permutation importance (drop in test ROC-AUC):
+                feature  importance_mean  importance_std
+      revolving_balance          0.13741         0.00512
+        revolving_limit          0.11194         0.00559
+             total_debt          0.05422         0.00562
+          annual_income          0.04571         0.00464
+        num_late_30d_2y          0.02920         0.00336
+   credit_history_years          0.01489         0.00336
+        num_late_90d_2y          0.00645         0.00066
+num_credit_inquiries_6m          0.00427         0.00118
+            loan_amount          0.00381         0.00107
+        employment_type          0.00320         0.00149
+
+      Top 8 logistic-regression coefficients (log-odds per 1 SD):
+                    feature  coefficient  odds_ratio
+         credit_utilisation      +0.5565     +1.7446
+ employment_type_unemployed      +0.4856     +1.6252
+             log_total_debt      +0.4575     +1.5802
+            num_late_90d_2y      +0.4494     +1.5674
+       credit_history_years      -0.4109     +0.6631
+            num_late_30d_2y      +0.3734     +1.4527
+loan_purpose_small_business      +0.3173     +1.3735
+   employment_type_salaried      -0.2482     +0.7802
+
+==============================================================================
+Done in 1531.8s
+  model    -> C:\Users\msi\Desktop\ml\01_credit_scoring\artifacts\credit_model.joblib
+  metrics  -> C:\Users\msi\Desktop\ml\01_credit_scoring\artifacts
+  figures  -> C:\Users\msi\Desktop\ml\01_credit_scoring\figures  (9 plots)
+==============================================================================

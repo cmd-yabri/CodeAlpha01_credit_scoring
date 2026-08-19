@@ -1,0 +1,244 @@
+{
+  "n_applicants": 4000,
+  "default_rate": 0.123,
+  "champion": "LogisticRegression",
+  "calibration": "isotonic",
+  "cv": [
+    {
+      "model": "RandomForest",
+      "cv_roc_auc_mean": 0.8654824845233529,
+      "cv_roc_auc_std": 0.023364568544438174,
+      "cv_pr_auc_mean": 0.6121939806911377,
+      "cv_pr_auc_std": 0.040022298874087474,
+      "best_params": "{\"max_depth\": 10, \"max_features\": \"sqrt\", \"min_samples_leaf\": 20}",
+      "fit_seconds": 4.1
+    },
+    {
+      "model": "LogisticRegression",
+      "cv_roc_auc_mean": 0.8637241201918201,
+      "cv_roc_auc_std": 0.022315329917285416,
+      "cv_pr_auc_mean": 0.6194477919479813,
+      "cv_pr_auc_std": 0.029352564649888602,
+      "best_params": "{\"C\": 0.05}",
+      "fit_seconds": 4.9
+    },
+    {
+      "model": "GradientBoosting",
+      "cv_roc_auc_mean": 0.8533333386453427,
+      "cv_roc_auc_std": 0.02003742143728486,
+      "cv_pr_auc_mean": 0.6119907859507673,
+      "cv_pr_auc_std": 0.02341477366272666,
+      "best_params": "{\"learning_rate\": 0.1, \"max_depth\": 2, \"n_estimators\": 200, \"subsample\": 0.8}",
+      "fit_seconds": 5.5
+    },
+    {
+      "model": "DecisionTree",
+      "cv_roc_auc_mean": 0.8230555315845989,
+      "cv_roc_auc_std": 0.017076805749591452,
+      "cv_pr_auc_mean": 0.521529397393994,
+      "cv_pr_auc_std": 0.02692285056004158,
+      "best_params": "{\"max_depth\": 4, \"min_samples_leaf\": 60}",
+      "fit_seconds": 0.4
+    }
+  ],
+  "test_metrics_at_0.5": [
+    {
+      "model": "LogisticRegression",
+      "threshold": 0.5,
+      "accuracy": 0.7875,
+      "precision": 0.33636363636363636,
+      "recall": 0.7551020408163265,
+      "f1": 0.46540880503144655,
+      "roc_auc": 0.8665329379615094,
+      "pr_auc": 0.5547148291396508,
+      "ks": 0.5807895807895808,
+      "gini": 0.7330658759230189,
+      "brier": 0.14878506278695064,
+      "log_loss": 0.4625028562335405,
+      "tn": 556,
+      "fp": 146,
+      "fn": 24,
+      "tp": 74
+    },
+    {
+      "model": "RandomForest",
+      "threshold": 0.5,
+      "accuracy": 0.84875,
+      "precision": 0.42483660130718953,
+      "recall": 0.6632653061224489,
+      "f1": 0.5179282868525896,
+      "roc_auc": 0.8577824292110007,
+      "pr_auc": 0.5220501558717078,
+      "ks": 0.5689284260712832,
+      "gini": 0.7155648584220013,
+      "brier": 0.11899632293996255,
+      "log_loss": 0.3820907258367365,
+      "tn": 614,
+      "fp": 88,
+      "fn": 33,
+      "tp": 65
+    },
+    {
+      "model": "GradientBoosting",
+      "threshold": 0.5,
+      "accuracy": 0.88,
+      "precision": 0.5166666666666667,
+      "recall": 0.3163265306122449,
+      "f1": 0.3924050632911392,
+      "roc_auc": 0.8435519506948078,
+      "pr_auc": 0.4811204096199671,
+      "ks": 0.5770102912960056,
+      "gini": 0.6871039013896156,
+      "brier": 0.08844416359570388,
+      "log_loss": 0.2912007444753972,
+      "tn": 673,
+      "fp": 29,
+      "fn": 67,
+      "tp": 31
+    },
+    {
+      "model": "DecisionTree",
+      "threshold": 0.5,
+      "accuracy": 0.82375,
+      "precision": 0.3696969696969697,
+      "recall": 0.6224489795918368,
+      "f1": 0.46387832699619774,
+      "roc_auc": 0.8179618001046572,
+      "pr_auc": 0.40513969802642547,
+      "ks": 0.4743008314436886,
+      "gini": 0.6359236002093145,
+      "brier": 0.15555670489028206,
+      "log_loss": 0.4902375878454805,
+      "tn": 598,
+      "fp": 104,
+      "fn": 37,
+      "tp": 61
+    }
+  ],
+  "calibration_comparison": [
+    {
+      "model": "LogisticRegression (raw)",
+      "threshold": 0.5,
+      "accuracy": 0.7875,
+      "precision": 0.33636363636363636,
+      "recall": 0.7551020408163265,
+      "f1": 0.46540880503144655,
+      "roc_auc": 0.8665329379615094,
+      "pr_auc": 0.5547148291396508,
+      "ks": 0.5807895807895808,
+      "gini": 0.7330658759230189,
+      "brier": 0.14878506278695064,
+      "log_loss": 0.4625028562335405,
+      "tn": 556,
+      "fp": 146,
+      "fn": 24,
+      "tp": 74
+    },
+    {
+      "model": "LogisticRegression (calibrated/isotonic)",
+      "threshold": 0.5,
+      "accuracy": 0.8925,
+      "precision": 0.59375,
+      "recall": 0.3877551020408163,
+      "f1": 0.4691358024691358,
+      "roc_auc": 0.8659515088086516,
+      "pr_auc": 0.5584406839627527,
+      "ks": 0.5857898715041573,
+      "gini": 0.7319030176173031,
+      "brier": 0.07763364700823701,
+      "log_loss": 0.25978667074704376,
+      "tn": 676,
+      "fp": 26,
+      "fn": 60,
+      "tp": 38
+    }
+  ],
+  "thresholds": {
+    "naive": 0.5,
+    "best_f1": 0.30747252747252746,
+    "min_cost": 0.09
+  },
+  "expected_loss": {
+    "at_0.5": 318200.0,
+    "at_min_cost": 206100.0,
+    "saving": 112100.0
+  },
+  "top_features": [
+    {
+      "feature": "revolving_limit",
+      "importance_mean": 0.1095368916797487,
+      "importance_std": 0.012739329180976814
+    },
+    {
+      "feature": "revolving_balance",
+      "importance_mean": 0.08665620094191515,
+      "importance_std": 0.01210406373064063
+    },
+    {
+      "feature": "total_debt",
+      "importance_mean": 0.07251075643932778,
+      "importance_std": 0.008561821566896355
+    },
+    {
+      "feature": "annual_income",
+      "importance_mean": 0.02986438165009585,
+      "importance_std": 0.00949640782023293
+    },
+    {
+      "feature": "num_late_30d_2y",
+      "importance_mean": 0.02297371940229077,
+      "importance_std": 0.007849004189569577
+    },
+    {
+      "feature": "credit_history_years",
+      "importance_mean": 0.01968065003779279,
+      "importance_std": 0.005050963359215346
+    },
+    {
+      "feature": "interest_rate",
+      "importance_mean": 0.012630821559392968,
+      "importance_std": 0.0063866876562143765
+    },
+    {
+      "feature": "num_late_90d_2y",
+      "importance_mean": 0.008054974126402626,
+      "importance_std": 0.0044126472921014554
+    },
+    {
+      "feature": "num_credit_inquiries_6m",
+      "importance_mean": 0.0060068899354612905,
+      "importance_std": 0.003965331436859776
+    },
+    {
+      "feature": "employment_type",
+      "importance_mean": 0.0038032734461305173,
+      "importance_std": 0.003671842848745356
+    },
+    {
+      "feature": "age",
+      "importance_mean": 0.0030953834525262016,
+      "importance_std": 0.0026144791390225255
+    },
+    {
+      "feature": "num_dependents",
+      "importance_mean": 0.0019441537298679479,
+      "importance_std": 0.002451435151716404
+    },
+    {
+      "feature": "loan_purpose",
+      "importance_mean": 0.001350369207511992,
+      "importance_std": 0.0033860648795937943
+    },
+    {
+      "feature": "employment_years",
+      "importance_mean": 0.00020350020350010656,
+      "importance_std": 0.0010795262162961938
+    },
+    {
+      "feature": "months_since_last_delinquency",
+      "importance_mean": 0.00020204663061801353,
+      "importance_std": 0.0023360363412430847
+    }
+  ],
+  "runtime_seconds": 19.3
+}
